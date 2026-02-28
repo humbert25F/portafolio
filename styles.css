@@ -411,3 +411,21 @@
       height: 350px;
     }
   }
+
+  /*efecto de mouse*/
+  #tubes-canvas {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+} 
+
+/* asegura que el contenido principal esté por encima */
+.container-fluid {
+  position: relative;
+  z-index: 1;
+}

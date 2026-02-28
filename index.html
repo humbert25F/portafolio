@@ -57,6 +57,7 @@
         <link rel="stylesheet" href="styles.css"> <!-- hoja de estilos -->
   </head>
   <body>
+    <canvas id="tubes-canvas"></canvas> 
 <div class="cosmos-background">
   <div class="stars-container"></div>
 </div>
@@ -338,5 +339,22 @@
   </main>
 </div>
 <script src="script.js"></script> <!-- script -->
+<script type="module">
+  import TubesCursor from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.19/build/cursors/tubes1.min.js"
+
+  function rgb(r, g, b) {
+    return "#" + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('')
+  }
+
+  TubesCursor(document.getElementById('tubes-canvas'), {
+    tubes: {
+      colors: [rgb(49, 7, 68), rgb(38, 0, 255), rgb(255, 139, 243)],
+      lights: {
+        intensity: 20,
+        colors: [rgb(157, 0, 255), rgb(0, 229, 255), rgb(255, 0, 229), rgb(255, 255, 255)]
+      }
+    }
+  })
+</script>
 </body>
 </html>
