@@ -11,7 +11,15 @@ document.addEventListener("DOMContentLoaded", function () {
     let startX, startY;
     let isDragging = false;
     let theta = 0;
-    let radius = window.innerWidth <= 768 ? 250 : 400;
+    function getCssRadius() {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--carousel-radius")
+        .trim();
+      const parsed = parseFloat(raw);
+      return Number.isFinite(parsed) ? parsed : 400;
+    }
+
+    let radius = getCssRadius();
     const totalCards = cards.length;
 
     // Initialize
@@ -170,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Resize handler
     window.addEventListener("resize", () => {
-      radius = window.innerWidth <= 768 ? 250 : 400;
+      radius = getCssRadius();
       arrangeCards();
       rotateCarousel();
     });

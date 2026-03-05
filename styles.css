@@ -32,8 +32,8 @@
     color: var(--text-primary);
     overflow-x: hidden; 
     overflow-y: auto;
-    display: grid;
-    align-items: center;
+    display: block;
+  
   }
 
   /* Typography */
@@ -106,7 +106,8 @@
   .carousel-container {
     position: relative;
     width: 100%;
-    height: 500px;
+    height: 70vh;
+    min-height: 350px;
     perspective: 1000px;
     transform-style: preserve-3d;
     display: flex;
@@ -157,7 +158,7 @@
   .card-back {
     position: absolute;
     width: 100%;
-    height: 110%;
+    height: 100%;
     backface-visibility: hidden;
     border-radius: 15px;
     overflow: hidden;
@@ -218,6 +219,13 @@
     overflow: hidden;
     border-radius: 8px;
     background: rgba(0, 0, 0, 0.3);
+  }
+
+  .memory-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }
 
   .memory-image i {
@@ -314,13 +322,30 @@
   /* Carousel Controls */
   .carousel-controls {
     position: absolute;
-    bottom: -50px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
     gap: 20px;
     z-index: 10;
+  }
+
+  /* Notebooks/ventanas con poca altura (ej. 1366x768 + barra del navegador) */
+  @media (max-height: 750px) {
+    :root {
+      --card-height: 380px;
+      --carousel-radius: 340px;
+    }
+
+    .carousel-container {
+      height: 68vh;
+      min-height: 320px;
+    }
+
+    .carousel-controls {
+      bottom: 10px;
+    }
   }
   .carousel-indicator {
     color: var(--text-secondary);
@@ -384,7 +409,8 @@
     }
 
     .carousel-container {
-      height: 400px;
+      height: 65vh;
+      min-height: 320px;
     }
 
     .memory-card h3 {
@@ -408,10 +434,20 @@
     }
 
     .carousel-container {
-      height: 350px;
+      height: 60vh;
+      min-height: 300px;
+    }
+
+    .memory-image  {
+      height: 110px;
+    }
+  
+  .memory-image i {
+    font-size: 3rem;
     }
   }
 
+   
   /*efecto de mouse*/
   #tubes-canvas {
   position: fixed;
@@ -421,7 +457,7 @@
   left: 0;
   overflow: hidden;
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 } 
 
 /* asegura que el contenido principal esté por encima */
